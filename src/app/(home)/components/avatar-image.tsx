@@ -26,7 +26,7 @@ export function AvatarImage() {
             sizes="(max-width: 600px) 64vw, 330px"
           />
         </div>
-        <figcaption>Rahmad Amri</figcaption>
+        <figcaption>{PROFILE.alternateName}</figcaption>
       </figure>
       <div className="portrait-seal" aria-hidden="true">
         <svg viewBox="0 0 120 120" className="seal-type">

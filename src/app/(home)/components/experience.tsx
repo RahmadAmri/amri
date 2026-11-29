@@ -20,7 +20,7 @@ export default function Experience() {
             gateway integrations.
           </p>
         </div>
-        <div className="experience-list">
+        <div>
           {EXPERIENCES.map((job, index) => (
             <details className="job" key={job.company} open={index === 0}>
               <summary>

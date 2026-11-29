@@ -1,37 +1,58 @@
+"use client";
+
+import Link from "next/link";
 import { Mail, Menu } from "lucide-react";
 import ThemeSwitcher from "./theme-switcher";
 import { Mark } from "./mark";
-import { MobileMenu } from "./mobile-menu";
+import { DropdownMenu, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 const links = [
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#background", label: "Background" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#background", label: "Background" },
 ];
 
 export default function Header() {
   return (
     <header className="masthead">
       <div className="shell masthead-inner">
-        <a href="#top" className="wordmark" aria-label="Rahmad Amri, home">
+        <Link
+          href="/#top"
+          className="wordmark"
+          aria-label="Rahmad Maulidi Amri, home"
+        >
           <Mark />
-        </a>
+        </Link>
         <nav className="desktop-nav" aria-label="Portfolio sections">
           {links.map(({ href, label }) => (
-            <a key={href} href={href}>
+            <Link key={href} href={href}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="header-actions">
           <ThemeSwitcher />
-          <a className="contact-button" href="#contact">
+          <Link className="contact-button" href="/#contact">
             <Mail size={15} /> Get in touch
-          </a>
-          <MobileMenu links={links}>
-            <Menu size={19} />
-          </MobileMenu>
+          </Link>
+          <DropdownMenu
+            trigger={
+              <button
+                type="button"
+                className="icon-button mobile-menu-button"
+                aria-label="Open navigation"
+              >
+                <Menu size={19} />
+              </button>
+            }
+          >
+            {links.map(({ href, label }) => (
+              <DropdownMenuItem key={href} asChild>
+                <Link href={href}>{label}</Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenu>
         </div>
       </div>
     </header>

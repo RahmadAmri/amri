@@ -1,5 +1,7 @@
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { PROFILE } from "@/lib/config";
+import { pageMetadata, PROFILE_DESCRIPTION, PROFILE_TITLE } from "@/lib/site";
+import { ProfileSchema } from "./components/profile-schema";
 import { AnimateIn } from "@/components/animate-in";
 import About from "./components/about";
 import Certifications from "./components/certifications";
@@ -10,9 +12,12 @@ import { Mark } from "./components/mark";
 import Projects from "./components/projects";
 import Skills from "./components/skills";
 
+export const metadata = pageMetadata("/", PROFILE_TITLE, PROFILE_DESCRIPTION);
+
 export default function HomePage() {
   return (
     <div id="top">
+      <ProfileSchema />
       <a className="skip-link" href="#content">
         Skip to content
       </a>

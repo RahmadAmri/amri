@@ -1,9 +1,10 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { Link2, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { PROJECTS } from "@/lib/config";
 import type { Project } from "@/lib/types";
+import { ProjectDetails } from "@/components/project-details";
 import { ProjectArt } from "./project-art";
 
 const categories = ["All", "Full-stack", "Frontend", "Mobile"] as const;
@@ -11,6 +12,7 @@ const categories = ["All", "Full-stack", "Frontend", "Mobile"] as const;
 function ProjectCard({ project }: { project: Project }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const href = `/projects/${project.id}`;
 
   return (
     <article className="project-card">
@@ -22,9 +24,21 @@ function ProjectCard({ project }: { project: Project }) {
           {project.period}
         </p>
         <h3>
-          <button
+          <a
             className="project-trigger"
-            onClick={() => dialog.current?.showModal()}
+            href={href}
+            onClick={(event) => {
+              if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey ||
+                !dialog.current?.showModal
+              )
+                return;
+              event.preventDefault();
+              dialog.current.showModal();
+            }}
             aria-haspopup="dialog"
             aria-label={`View ${project.title} details`}
           >
@@ -32,7 +46,7 @@ function ProjectCard({ project }: { project: Project }) {
             <span className="project-plus">
               <Plus size={18} />
             </span>
-          </button>
+          </a>
         </h3>
         <p className="project-description">{project.description}</p>
       </div>
@@ -58,32 +72,10 @@ function ProjectCard({ project }: { project: Project }) {
             </button>
           </div>
           <h2 id={titleId}>{project.title}</h2>
-          {project.credit && <p className="project-credit">{project.credit}</p>}
-          <p className="dialog-intro">{project.description}</p>
-          <ul className="bullet-list">
-            {project.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <ul className="tag-list" aria-label="Technologies">
-            {project.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-          <div className="project-links">
-            {project.links.map(({ label, url }) => (
-              <a
-                className="button secondary"
-                href={url}
-                key={url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Link2 size={16} />
-                {label}
-              </a>
-            ))}
-          </div>
+          <ProjectDetails project={project} />
+          <a className="inline-link project-permalink" href={href}>
+            Open project page
+          </a>
         </div>
       </dialog>
     </article>

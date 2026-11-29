@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/lib/config";
+import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "next-themes";
 
 const geistSans = Geist({
@@ -21,11 +22,6 @@ const instrument = Instrument_Serif({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://rahmadamri.site";
-const siteName = `${PROFILE.name} — ${PROFILE.role}`;
-const siteDescription =
-  "Rahmad Maulidi Amri is a Full-Stack JavaScript Developer in Jakarta, Indonesia. Explore his projects, experience, skills, and CV.";
-
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafaf6" },
@@ -36,28 +32,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: siteName,
-    template: `%s | Rahmad Maulidi Amri`,
-  },
-  description: siteDescription,
-  keywords: [
-    "Rahmad Maulidi Amri",
-    "Software Engineer",
-    "Full-Stack Developer",
-    "JavaScript Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Node.js Developer",
-    "TypeScript",
-    "Frontend Developer",
-    "Web Developer",
-    "Portfolio",
-  ],
-  authors: [{ name: PROFILE.name, url: siteUrl }],
+  metadataBase: SITE_URL,
+  title: PROFILE.name,
+  authors: [{ name: PROFILE.name, url: SITE_URL.href }],
   creator: PROFILE.name,
   publisher: PROFILE.name,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   robots: {
     index: true,
     follow: true,
@@ -69,58 +49,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    siteName: PROFILE.name,
-    title: siteName,
-    description: siteDescription,
-    images: [
-      {
-        url: `${siteUrl}/assets/amri.png`,
-        width: 3024,
-        height: 4032,
-        alt: PROFILE.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteName,
-    description: siteDescription,
-    images: [`${siteUrl}/assets/amri.png`],
-  },
-  alternates: {
-    canonical: siteUrl,
-  },
   category: "technology",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: PROFILE.name,
-  url: siteUrl,
-  jobTitle: PROFILE.role,
-  description: siteDescription,
-  email: PROFILE.email,
-  telephone: PROFILE.phone,
-  image: `${siteUrl}/assets/amri.png`,
-  sameAs: [PROFILE.github, PROFILE.linkedin],
-  knowsAbout: [
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "PostgreSQL",
-    "MongoDB",
-    "GraphQL",
-    "REST API",
-    "Redux",
-    "Tailwind CSS",
-  ],
 };
 
 export default function RootLayout({
@@ -134,12 +63,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="antialiased">
         <ThemeProvider
           attribute="class"

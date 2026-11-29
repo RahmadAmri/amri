@@ -73,8 +73,9 @@ Here are a few highlights:
 ### 📫 Let's Connect!
 
 [![LinkedIn](https://img.shields.io/badge/-Rahmad%20Amri-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/rahmad-amri)](https://www.linkedin.com/in/rahmad-amri)  
-📧 Email: rahmdamri3@gmail.com  
-🌐 Portfolio: *Coming Soon*
+📧 Email: rahmadamri3@gmail.com
+
+🌐 [Rahmad Maulidi Amri’s developer portfolio](https://amri-nine.vercel.app/)
 
 ---
 

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/lib/config";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: "https://rahmadamri.site",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: SITE_URL.href },
+    ...PROJECTS.map(({ id }) => ({
+      url: new URL(`projects/${id}`, SITE_URL).href,
+    })),
   ];
 }

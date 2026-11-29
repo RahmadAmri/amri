@@ -2,6 +2,7 @@ import type { EducationItem, ExperienceItem, Project } from "./types";
 
 export const PROFILE = {
   name: "Rahmad Maulidi Amri",
+  alternateName: "Rahmad Amri",
   role: "Full-Stack Developer",
   location: "Jakarta, Indonesia",
   email: "rahmadamri3@gmail.com",
@@ -9,7 +10,7 @@ export const PROFILE = {
   github: "https://github.com/RahmadAmri",
   linkedin: "https://www.linkedin.com/in/rahmad-amri",
   summary:
-    "I’m a full-stack JavaScript developer with 1+ year of experience building web applications with React, Next.js, Node.js, and PostgreSQL.",
+    "I’m a full-stack JavaScript developer based in Jakarta, Indonesia, with 1+ year of experience building web applications with React, Next.js, Node.js, and PostgreSQL.",
 };
 
 export const PROJECTS: Project[] = [
