@@ -1,106 +1,76 @@
-import { EXPERIENCES } from "@/lib/config";
 import Image from "next/image";
-import Link from "next/link";
+import { Link2, Plus } from "lucide-react";
+import { EXPERIENCES } from "@/lib/config";
 
 export default function Experience() {
   return (
-    <div className="flex flex-col gap-3">
-      <p className="section-title border-b border-foreground pb-1">
-        <strong>Experience</strong>
-      </p>
-
-      <div className="flex flex-col gap-3">
-        {EXPERIENCES.map((exp, idx) => (
-          <div
-            key={exp.company + exp.role}
-            className="card-hover group flex flex-col gap-4 rounded-xl border bg-card/60 p-4 sm:flex-row sm:p-5"
-          >
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white sm:h-16 sm:w-16">
-              {exp.link ? (
-                <Link
-                  href={exp.link}
+    <section
+      className="experience-band"
+      id="experience"
+      aria-labelledby="experience-title"
+    >
+      <div className="shell section-block section-split">
+        <div className="section-aside">
+          <h2 className="section-title" id="experience-title">
+            Work <em>experience.</em>
+          </h2>
+          <p>
+            My work spans offline-first point-of-sale systems, member
+            registration, and tournament platforms, with REST APIs and payment
+            gateway integrations.
+          </p>
+        </div>
+        <div className="experience-list">
+          {EXPERIENCES.map((job, index) => (
+            <details className="job" key={job.company} open={index === 0}>
+              <summary>
+                <span className="job-meta">
+                  {job.start} – {job.end} · {job.type}
+                </span>
+                <span className="job-title">{job.company}</span>
+                <span className="job-role">
+                  {job.role} · {job.location}
+                </span>
+                <span className="disclosure-icon">
+                  <Plus size={18} />
+                </span>
+              </summary>
+              <div className="job-body">
+                <a
+                  className="logo-tile"
+                  href={job.link}
                   target="_blank"
-                  className="relative block h-full w-full"
+                  rel="noreferrer"
+                  aria-label={`${job.company} website`}
                 >
                   <Image
-                    src={`/assets/${exp.logo}`}
-                    alt={`${exp.company} logo`}
-                    fill
-                    className="object-contain bg-white"
-                    sizes="80px"
-                    priority={idx === 0}
+                    src={`/assets/${job.logo}`}
+                    width={100}
+                    height={40}
+                    alt={job.company}
                   />
-                </Link>
-              ) : exp.logo ? (
-                <Image
-                  src={`/assets/${exp.logo}`}
-                  alt={`${exp.company} logo`}
-                  fill
-                  className="object-contain"
-                  sizes="64px"
-                />
-              ) : (
-                <span className="text-sm font-semibold text-muted-foreground">
-                  {exp.company
-                    .split(" ")
-                    .map((word) => word[0])
-                    .join("")
-                    .slice(0, 3)}
-                </span>
-              )}
-            </div>
-
-            <div className="flex-1 space-y-2">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p className="font-semibold">{exp.role}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {exp.company} · {exp.type}
-                    {exp.website ? (
-                      <>
-                        {" · "}
-                        <Link
-                          href={exp.website}
-                          target="_blank"
-                          className="text-link hover:underline"
-                        >
-                          Website
-                        </Link>
-                      </>
-                    ) : null}
-                  </p>
-                </div>
-                <p className="text-xs text-muted-foreground sm:text-right">
-                  {exp.end ? `${exp.start} – ${exp.end}` : exp.start}
-                  {exp.location ? (
-                    <>
-                      <br />
-                      {exp.location}
-                    </>
-                  ) : null}
-                </p>
-              </div>
-
-              <ul className="ml-4 list-disc space-y-1.5 text-sm text-muted-foreground">
-                {exp.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-
-              <ul className="flex flex-wrap gap-1.5 pt-1">
-                {exp.technologies.map((t) => (
-                  <li
-                    key={t}
-                    className="rounded-full bg-muted px-2.5 py-1 text-[10px] tracking-wide"
+                </a>
+                {job.project && (
+                  <a
+                    className="inline-link"
+                    href={job.project.url}
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
+                    <Link2 size={15} />
+                    {job.project.title}
+                  </a>
+                )}
+                <ul className="bullet-list">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,58 +1,78 @@
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { PROFILE } from "@/lib/config";
+import { AnimateIn } from "@/components/animate-in";
 import About from "./components/about";
-import { AvatarImage } from "./components/avatar-image";
 import Certifications from "./components/certifications";
 import Education from "./components/education";
 import Experience from "./components/experience";
 import Header from "./components/header";
+import { Mark } from "./components/mark";
 import Projects from "./components/projects";
 import Skills from "./components/skills";
-import { AnimateIn } from "@/components/animate-in";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex max-w-[900px] flex-col gap-8 px-5 pb-16 pt-6 sm:px-8 md:gap-10 md:px-12 md:pt-12">
-      <AnimateIn delay={0}>
-        <div className="flex items-start gap-4 sm:gap-6">
-          <AvatarImage />
-          <div className="flex-1 min-w-0">
-            <Header />
+    <div id="top">
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
+      <Header />
+      <main id="content">
+        <About />
+        <AnimateIn>
+          <Projects />
+        </AnimateIn>
+        <AnimateIn>
+          <Experience />
+        </AnimateIn>
+        <AnimateIn>
+          <Skills />
+        </AnimateIn>
+        <div className="background-band" id="background">
+          <AnimateIn className="shell section-block background-grid">
+            <Education />
+            <Certifications />
+          </AnimateIn>
+        </div>
+      </main>
+      <footer id="contact" className="footer">
+        <div className="shell">
+          <div className="footer-main">
+            <div>
+              <p className="eyebrow">{PROFILE.location}</p>
+              <h2>
+                Get in <em>touch.</em>
+              </h2>
+            </div>
+            <div className="footer-contact">
+              <a href={`mailto:${PROFILE.email}`}>
+                <Mail />
+                {PROFILE.email}
+              </a>
+              <a href={`tel:${PROFILE.phone}`}>
+                <Phone />
+                {PROFILE.phone}
+              </a>
+              <div className="social-links">
+                <a href={PROFILE.github} target="_blank" rel="noreferrer">
+                  <Github size={16} />
+                  GitHub
+                </a>
+                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+                  <Linkedin size={16} />
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="footer-base">
+            <p>
+              <Mark />© {new Date().getFullYear()} {PROFILE.name}
+            </p>
+            <a href="#top">Back to top</a>
           </div>
         </div>
-      </AnimateIn>
-
-      <AnimateIn delay={80}>
-        <About />
-      </AnimateIn>
-
-      <AnimateIn delay={120}>
-        <Education />
-      </AnimateIn>
-
-      <AnimateIn delay={0}>
-        <Experience />
-      </AnimateIn>
-
-      <AnimateIn delay={0}>
-        <Projects />
-      </AnimateIn>
-
-      <AnimateIn delay={0}>
-        <Skills />
-      </AnimateIn>
-
-      <AnimateIn delay={0}>
-        <Certifications />
-      </AnimateIn>
-
-      <AnimateIn delay={0}>
-        <footer className="pt-4">
-          <div className="footer-gradient mb-4" />
-          <p className="text-center text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Rahmad Amri. Built with Next.js
-            &amp; Tailwind CSS.
-          </p>
-        </footer>
-      </AnimateIn>
-    </main>
+      </footer>
+    </div>
   );
 }

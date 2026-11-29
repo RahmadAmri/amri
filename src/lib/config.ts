@@ -1,125 +1,152 @@
-import { EducationItem, ExperienceItem, Project } from "./types";
+import type { EducationItem, ExperienceItem, Project } from "./types";
+
+export const PROFILE = {
+  name: "Rahmad Maulidi Amri",
+  role: "Full-Stack Developer",
+  location: "Jakarta, Indonesia",
+  email: "rahmadamri3@gmail.com",
+  phone: "+628195696302",
+  github: "https://github.com/RahmadAmri",
+  linkedin: "https://www.linkedin.com/in/rahmad-amri",
+  summary:
+    "I’m a full-stack JavaScript developer with 1+ year of experience building web applications with React, Next.js, Node.js, and PostgreSQL.",
+};
 
 export const PROJECTS: Project[] = [
   {
+    id: "padeltix",
     title: "Padeltix",
+    category: "Full-stack",
     period: "Jul 2026 – Oct 2026",
     description:
-      "Full-stack padel tournament platform for players and organizers.",
+      "A padel tournament platform for players and organizers, from team registration to the final score.",
     highlights: [
-      "Player and organizer dashboards with team registration, invitations, and eligibility checks.",
-      "Round-robin and knockout brackets, standings, court scheduling, and match scoring.",
-      "JWT role-based access, payment verification, and bank-transfer proof uploads.",
+      "Built responsive player and organizer dashboards with Next.js, TypeScript, and Tailwind CSS, backed by Node.js and Express REST APIs.",
+      "Implemented team registration, partner invitations, and eligibility checks with PostgreSQL and Sequelize. Transactions enforce tournament capacity.",
+      "Developed round-robin and knockout brackets, group standings, qualifier progression, court scheduling, and match score tracking.",
+      "Protected APIs with JWT, role-based access, and tournament ownership checks. Integrated Tripay for QRIS, e-wallets, and virtual accounts, with signed callback validation, payment-status reconciliation, and support for manual transfers.",
     ],
-    link: "https://padeltix.id/",
-    tags: ["Next.js", "PostgreSQL", "Express", "JWT"],
+    links: [{ label: "Visit website", url: "https://padeltix.id/" }],
+    tags: ["Next.js", "PostgreSQL", "Express", "Tripay"],
   },
   {
+    id: "hebronstar",
     title: "Hebronstar",
+    category: "Frontend",
     period: "Jan 2026 – Present",
+    credit: "Frontend Developer · Client project via FaoTech",
     description:
-      "Multilingual corporate website and content dashboard for a strategy consulting company.",
+      "A six-language corporate website and editorial dashboard for a strategy consulting company.",
     highlights: [
-      "React pages and admin dashboard with six-language support and localized routing.",
-      "Content editing, articles, webinars, rich text, uploads, vacancies, and applicant workflows.",
-      "Axios and TanStack Query integrations with caching, filtering, and role-based access.",
+      "Built responsive React, TypeScript, and Tailwind CSS pages and an admin dashboard with six-language support using i18next and localized routing.",
+      "Developed multilingual industry and service page editing, article and webinar workflows, rich-text editing, image and PDF uploads, job vacancy management, and applicant status updates.",
+      "Integrated REST APIs with Axios and TanStack Query for caching, filtering, pagination, and data updates. Added token-based admin login and role-based route access.",
     ],
+    links: [{ label: "Visit website", url: "https://hebronstar.com/" }],
     tags: ["React", "TypeScript", "i18next", "TanStack Query"],
   },
   {
+    id: "faotour",
     title: "FaoTour",
+    category: "Full-stack",
     period: "Oct 2025",
     description:
-      "Full-stack trip and passport management with AI extraction and cloud storage.",
+      "Trip and passport management with AI-powered data extraction and cloud storage.",
     highlights: [
-      "Gemini API passport OCR to automate structured data extraction from images.",
-      "Sharp image compression, AWS S3 storage, MD5 caching, and Excel/CSV ZIP exports.",
-      "Mobile-first Next.js interfaces with PostgreSQL, JWT, and bcrypt authentication.",
+      "Integrated the Gemini API for passport OCR to extract structured data from passport images.",
+      "Used sharp for image compression and AWS S3 for storage, with MD5 caching. Developed Excel and CSV exports with automated ZIP archives.",
+      "Built mobile-first Next.js and TypeScript interfaces backed by PostgreSQL. Secured user access with JWT authentication and bcrypt password hashing.",
+    ],
+    links: [
+      {
+        label: "View project file",
+        url: "https://drive.google.com/file/d/1NRNWnFc4Y7rIjCFPT89mAVhV_JamkC5P/view?usp=drive_link",
+      },
     ],
     tags: ["Next.js", "Gemini API", "AWS S3", "PostgreSQL"],
   },
   {
+    id: "reddit",
     title: "Reddit",
+    category: "Mobile",
     period: "Jun 2025",
     description:
-      "React Native and Expo social app with posts, comments, likes, and user following.",
+      "A mobile social app for sharing posts, commenting, liking, and following other users.",
     highlights: [
-      "GraphQL APIs with JWT sessions and MongoDB persistence.",
-      "Redis caching and Apollo Client integration for responsive social interactions.",
+      "Built a React Native and Expo social app with posts, comments, likes, and user following.",
+      "Implemented GraphQL APIs, JWT sessions, MongoDB storage, and Redis caching, with Apollo Client integration.",
     ],
-    link: "https://github.com/RahmadAmri/Reddit",
+    links: [
+      {
+        label: "View project file",
+        url: "https://drive.google.com/file/d/1s6t_5jH03bBPX0STOAG9FIwL8M3BrtTI/view?usp=drive_link",
+      },
+      { label: "Source code", url: "https://github.com/RahmadAmri/Reddit" },
+    ],
     image: "Reddit.png",
     tags: ["React Native", "GraphQL", "MongoDB", "Redis"],
   },
   {
+    id: "foxquiz",
     title: "FoxQuiz",
+    category: "Full-stack",
     period: "May 2025",
     description:
-      "Real-time multiplayer quiz application with AI-generated questions.",
+      "A real-time multiplayer quiz with AI-generated questions and synchronized scoring.",
     highlights: [
-      "Socket.IO rooms with host controls, synchronized game state, messaging, and reconnection.",
-      "Gemini API question generation across seven categories with timed scoring.",
-      "PostgreSQL and Sequelize persistence for quiz results.",
+      "Built a Socket.IO multiplayer quiz with room codes, host controls, synchronized game state, messaging, and automatic reconnection.",
+      "Integrated the Gemini API to generate and validate questions across seven categories. Implemented timed scoring with PostgreSQL and Sequelize persistence.",
     ],
-    link: "https://gp-dio.web.app/",
+    links: [
+      {
+        label: "View project file",
+        url: "https://drive.google.com/file/d/1fLCfhT3Nmffa3fHdtSXhamUakj0a5I7z/view?usp=drive_link",
+      },
+      { label: "Visit website", url: "https://gp-dio.web.app/" },
+    ],
     image: "FoxQuiz.png",
     tags: ["Socket.IO", "Gemini API", "PostgreSQL", "Sequelize"],
-  },
-  {
-    title: "Latako",
-    period: "2025",
-    description:
-      "Construction marketplace with product listings and content sections.",
-    highlights: [
-      "Responsive marketplace experience for construction products and services.",
-      "Clear content structure for browsing products and learning about the company.",
-    ],
-    link: "https://latako.id/",
-    image: "Latako-logo.jpg",
-    tags: ["Next.js", "Tailwind CSS", "Responsive UI"],
   },
 ];
 
 export const SKILLS = [
   {
-    label: "Programming Languages",
+    label: "Programming languages",
     skill: ["JavaScript", "TypeScript", "SQL"],
   },
   {
-    label: "Front-End",
+    label: "Frontend",
     skill: [
       "React",
       "Next.js",
       "React Native",
       "Redux Toolkit",
-      "TanStack Query",
-      "Apollo Client",
       "React Context API",
+      "Tailwind CSS",
       "shadcn/ui",
       "i18next",
       "Axios",
+      "TanStack Query",
+      "Apollo Client",
       "HTML",
       "CSS",
     ],
   },
   {
-    label: "Back-End",
+    label: "Backend & APIs",
     skill: [
       "Node.js",
-      "Express.js",
+      "Express",
       "REST APIs",
-      "Apollo Server",
       "GraphQL",
+      "Apollo Server",
       "Socket.IO",
-      "JWT",
-      "bcrypt",
-      "OAuth 2.0",
       "Multer",
       "sharp",
     ],
   },
   {
-    label: "Data",
+    label: "Databases & ORM",
     skill: [
       "PostgreSQL",
       "MongoDB",
@@ -130,17 +157,12 @@ export const SKILLS = [
       "Supabase",
     ],
   },
+  { label: "Authentication & security", skill: ["JWT", "OAuth 2.0", "bcrypt"] },
   {
-    label: "Cloud & Tools",
-    skill: [
-      "AWS (EC2, S3)",
-      "Vercel",
-      "Gemini API",
-      "GitHub",
-      "Postman",
-      "Jira",
-    ],
+    label: "Cloud & integrations",
+    skill: ["AWS (EC2, S3)", "Vercel", "Cloudinary", "Tripay", "Gemini API"],
   },
+  { label: "Tools", skill: ["GitHub", "Postman", "Jira"] },
   {
     label: "Languages",
     skill: [
@@ -151,48 +173,18 @@ export const SKILLS = [
   },
 ];
 
-export const THEMES_OPTION = [
-  { value: "system", label: "System", icon: "sun-moon" },
-  { value: "light", label: "Light", icon: "sun" },
-  { value: "dark", label: "Dark", icon: "moon" },
-];
-
 export const CERTIFICATIONS = [
   {
     title: "Frontend Developer (React)",
-    provider: "HackerRank",
-    link: "https://www.hackerrank.com/certificates/iframe/48a6aa289176",
-    date: "June 2025",
+    link: "https://www.hackerrank.com/certificates/48a6aa289176",
   },
   {
     title: "JavaScript (Intermediate)",
-    provider: "HackerRank",
-    link: "https://www.hackerrank.com/certificates/iframe/1bc2e98c0cc3",
-    date: "June 2025",
-  },
-  {
-    title: "CSS (Basic)",
-    provider: "HackerRank",
-    link: "https://www.hackerrank.com/certificates/iframe/a00089cfab74",
-    date: "June 2025",
+    link: "https://www.hackerrank.com/certificates/1bc2e98c0cc3",
   },
   {
     title: "SQL (Intermediate)",
-    provider: "HackerRank",
-    link: "https://www.hackerrank.com/certificates/iframe/a0dbbb4da1f1",
-    date: "June 2025",
-  },
-  {
-    title: "Node.js (Intermediate)",
-    provider: "HackerRank",
-    link: "https://www.hackerrank.com/certificates/iframe/5698a69285a0",
-    date: "September 2025",
-  },
-  {
-    title: "Problem Solving (Intermediate)",
-    provider: "HackerRank",
-    link: "https://www.hackerrank.com/certificates/iframe/ebd60b2fc7cf",
-    date: "September 2025",
+    link: "https://www.hackerrank.com/certificates/a0dbbb4da1f1",
   },
 ];
 
@@ -203,17 +195,10 @@ export const EDUCATIONS: EducationItem[] = [
     location: "Jakarta, Indonesia",
     start: "Jan 2025",
     end: "Jul 2025",
-    bullets: [
-      "Full‑time immersive training in modern JavaScript (frontend & backend).",
-    ],
     logo: "Hacktiv8.png",
     link: "https://hacktiv8.com",
-    extraLinks: [
-      {
-        label: "Transcript",
-        url: "https://job-portal-manual.s3.us-east-1.amazonaws.com/Transcript+-+HCK-83+-+2025+-+Rahmad+Maulidi+Amri.pdf",
-      },
-    ],
+    transcript:
+      "https://job-portal-manual.s3.us-east-1.amazonaws.com/Transcript+-+HCK-83+-+2025+-+Rahmad+Maulidi+Amri.pdf",
   },
   {
     school: "Kazan Aviation Institute",
@@ -221,7 +206,6 @@ export const EDUCATIONS: EducationItem[] = [
     location: "Kazan, Russia",
     start: "Sep 2020",
     end: "Aug 2024",
-    bullets: [],
     logo: "kai.png",
   },
 ];
@@ -239,16 +223,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Implemented offline cashier, stock, and order workflows with IndexedDB, queued REST API sync, sequential processing, per-item error handling, and retries on reconnection.",
       "Created Next.js receipt pages with html2canvas PNG export and WhatsApp sharing, and translated Figma designs into mobile-first Tailwind CSS interfaces.",
     ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Redux Toolkit",
-      "IndexedDB",
-      "Next.js",
-      "Tailwind CSS",
-    ],
     logo: "AIGNusaHubLogo.png",
-    link: "https://aignusahub.com/en",
+    link: "https://aignusahub.com/",
   },
   {
     role: "Full-Stack Developer",
@@ -258,20 +234,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     start: "Sep 2025",
     end: "Dec 2025",
     bullets: [
-      "Built a six-step member registration form with Next.js, TypeScript, and Tailwind CSS, including validation, local draft persistence, and image/PDF uploads.",
+      "Built a six-step member registration form with Next.js, TypeScript, and Tailwind CSS, including validation, local draft persistence, and image and PDF uploads.",
       "Developed Node.js and Express REST APIs with PostgreSQL and Sequelize, JWT admin authentication, and a searchable, paginated member dashboard.",
-      "Created a searchable public flipbook and PDFKit directory exports; automated business card PDFs and birthday banners in PNG/JPEG from member data.",
+      "Created a searchable public flipbook and PDFKit directory exports, and automated business card PDFs and birthday banners in PNG and JPEG from member data.",
     ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Sequelize",
-      "PDFKit",
-    ],
-    website: "https://ebooknetworth.com/",
+    logo: "Latako-logo.jpg",
+    link: "https://latako.id/",
+    project: {
+      title: "HIPMI Jakarta Selatan – E-book Jaksel Networth",
+      url: "https://ebooknetworth.com/",
+    },
   },
   {
     role: "Frontend Developer",
@@ -283,35 +255,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     bullets: [
       "Built responsive Next.js 15 applications and admin panels with TypeScript and Tailwind CSS, collaborating with UI/UX designers.",
       "Integrated REST APIs and CRUD workflows with backend developers, transformed API data for UI display, and added loading feedback.",
-      "Implemented Redux Toolkit state management, login, registration, and password recovery with JWT, bcrypt, and PostgreSQL; integrated EmailJS.",
+      "Implemented Redux Toolkit state management, login, registration, and password recovery with JWT, bcrypt, and PostgreSQL. Integrated EmailJS.",
       "Added multilingual support and optimized key content pages for SEO.",
     ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Redux Toolkit",
-      "Tailwind CSS",
-      "Next.js",
-      "JWT",
-      "PostgreSQL",
-      "EmailJS",
-      "i18next",
-    ],
     logo: "FaoTech.png",
-    link: "https://faotech.dev",
-  },
-  {
-    role: "Full-Stack Developer",
-    type: "Project",
-    company: "Latako",
-    start: "Project",
-    end: "",
-    bullets: [
-      "Built a responsive construction marketplace experience for browsing products and services.",
-      "Created a clear content structure for product discovery and company information.",
-    ],
-    technologies: ["Next.js", "Tailwind CSS", "Responsive UI"],
-    logo: "Latako-logo.jpg",
-    link: "https://latako.id/",
+    link: "https://faotech.dev/",
   },
 ];

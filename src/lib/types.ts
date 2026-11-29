@@ -4,32 +4,33 @@ export type EducationItem = {
   location: string;
   start: string;
   end: string;
-  bullets: string[];
-  logo?: string;
+  logo: string;
   link?: string;
-  extraLinks?: { label: string; url: string }[];
+  transcript?: string;
 };
 
 export type ExperienceItem = {
   role: string;
   type: string;
   company: string;
-  location?: string;
+  location: string;
   start: string;
   end: string;
   bullets: string[];
-  technologies: string[];
-  logo?: string;
-  link?: string;
-  website?: string;
+  logo: string;
+  link: string;
+  project?: { title: string; url: string };
 };
 
 export type Project = {
+  id: string;
   title: string;
+  category: "Full-stack" | "Frontend" | "Mobile";
   period: string;
   description: string;
+  credit?: string;
   highlights: string[];
-  link?: string;
+  links: { label: string; url: string }[];
   image?: string;
   tags: string[];
 };

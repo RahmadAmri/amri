@@ -1,116 +1,137 @@
 "use client";
-import { useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
+
+import { useId, useRef, useState } from "react";
+import { Link2, Plus, X } from "lucide-react";
 import { PROJECTS } from "@/lib/config";
+import type { Project } from "@/lib/types";
+import { ProjectArt } from "./project-art";
 
-export default function Projects() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+const categories = ["All", "Full-stack", "Frontend", "Mobile"] as const;
 
-  const scroll = (dir: "left" | "right") => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-project-card]");
-    const width = card ? card.offsetWidth + 24 : 320;
-    el.scrollBy({ left: dir === "left" ? -width : width, behavior: "smooth" });
-  };
+function ProjectCard({ project }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="section-title flex items-center justify-between border-b border-foreground pb-1">
-        <p className="font-semibold">Projects</p>
-        <div className="flex gap-1">
+    <article className="project-card">
+      <ProjectArt project={project} />
+      <div className="project-copy">
+        <p className="project-meta">
+          <span>{project.category}</span>
+          <i />
+          {project.period}
+        </p>
+        <h3>
           <button
-            aria-label="Scroll left"
-            onClick={() => scroll("left")}
-            className="h-7 w-7 rounded border text-xs hover:bg-muted"
+            className="project-trigger"
+            onClick={() => dialog.current?.showModal()}
+            aria-haspopup="dialog"
+            aria-label={`View ${project.title} details`}
           >
-            ←
+            {project.title}
+            <span className="project-plus">
+              <Plus size={18} />
+            </span>
           </button>
-          <button
-            aria-label="Scroll right"
-            onClick={() => scroll("right")}
-            className="h-7 w-7 rounded border text-xs hover:bg-muted"
-          >
-            →
-          </button>
+        </h3>
+        <p className="project-description">{project.description}</p>
+      </div>
+      <dialog
+        className="project-dialog"
+        ref={dialog}
+        aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="dialog-content">
+          <div className="dialog-heading">
+            <p className="eyebrow">
+              {project.category} · {project.period}
+            </p>
+            <button
+              className="icon-button"
+              aria-label="Close project details"
+              onClick={() => dialog.current?.close()}
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <h2 id={titleId}>{project.title}</h2>
+          {project.credit && <p className="project-credit">{project.credit}</p>}
+          <p className="dialog-intro">{project.description}</p>
+          <ul className="bullet-list">
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <ul className="tag-list" aria-label="Technologies">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <div className="project-links">
+            {project.links.map(({ label, url }) => (
+              <a
+                className="button secondary"
+                href={url}
+                key={url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Link2 size={16} />
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </dialog>
+    </article>
+  );
+}
+
+export default function Projects() {
+  const [category, setCategory] = useState<(typeof categories)[number]>("All");
+  const projects =
+    category === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === category);
+
+  return (
+    <section
+      className="shell section-block"
+      id="projects"
+      aria-labelledby="project-title"
+    >
+      <div className="section-head projects-head">
+        <h2 id="project-title" className="section-title">
+          Selected <em>projects.</em>
+        </h2>
+        <div
+          className="project-filters"
+          role="group"
+          aria-label="Filter projects by discipline"
+        >
+          {categories.map((option) => (
+            <button
+              key={option}
+              aria-pressed={category === option}
+              onClick={() => setCategory(option)}
+            >
+              {option}
+            </button>
+          ))}
         </div>
       </div>
-
+      <p className="sr-only" aria-live="polite">
+        {projects.length} projects shown
+      </p>
       <div
-        ref={scrollerRef}
-        className="relative -mx-6 md:-mx-12 px-6 md:px-12 overflow-x-auto"
+        className={`project-grid ${category === "All" ? "project-grid-all" : ""}`}
       >
-        <ul className="flex snap-x snap-mandatory gap-4 py-2">
-          {PROJECTS.map((p, i) => (
-            <li
-              key={p.title}
-              data-project-card
-              className="group relative w-[290px] flex-shrink-0 snap-start sm:w-[360px]"
-            >
-              <div className="card-hover flex min-h-[360px] flex-col overflow-hidden rounded-xl border bg-card/60">
-                <div className="relative h-36 overflow-hidden border-b bg-muted/40">
-                  {p.image ? (
-                    <Image
-                      src={`/assets/${p.image}`}
-                      alt={`${p.title} preview`}
-                      fill
-                      sizes="(max-width:768px) 290px, 360px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      priority={i === 0}
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center bg-linear-to-br from-blue-500/20 via-background to-cyan-400/20">
-                      <span className="text-4xl font-semibold tracking-tighter text-foreground/70">
-                        {p.title.slice(0, 2)}
-                      </span>
-                    </div>
-                  )}
-                  <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] font-medium text-white">
-                    {p.period}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-4">
-                  <div>
-                    <h3 className="font-semibold">{p.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {p.description}
-                    </p>
-                  </div>
-                  <ul className="mt-3 flex-1 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {p.highlights.map((highlight) => (
-                      <li key={highlight} className="flex gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-500" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {p.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-muted px-2.5 py-1 text-[10px]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  {p.link ? (
-                    <Link
-                      href={p.link}
-                      target="_blank"
-                      className="mt-4 inline-flex w-fit items-center gap-1 text-xs font-medium text-link hover:underline"
-                    >
-                      View project
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  ) : null}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </section>
   );

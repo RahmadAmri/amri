@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { PROFILE } from "@/lib/config";
 import { ThemeProvider } from "next-themes";
 
 const geistSans = Geist({
@@ -13,15 +14,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
 const siteUrl = "https://rahmadamri.site";
-const siteName = "Rahmad Amri — Software Engineer";
+const siteName = `${PROFILE.name} — ${PROFILE.role}`;
 const siteDescription =
-  "Rahmad Amri is a certified Full-Stack JavaScript Developer specializing in React, Next.js, Node.js, and TypeScript. Building elegant, high-performance web applications.";
+  "Rahmad Maulidi Amri is a Full-Stack JavaScript Developer in Jakarta, Indonesia. Explore his projects, experience, skills, and CV.";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a1a" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1e18" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -31,11 +39,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteName,
-    template: `%s | Rahmad Amri`,
+    template: `%s | Rahmad Maulidi Amri`,
   },
   description: siteDescription,
   keywords: [
-    "Rahmad Amri",
+    "Rahmad Maulidi Amri",
     "Software Engineer",
     "Full-Stack Developer",
     "JavaScript Developer",
@@ -47,9 +55,9 @@ export const metadata: Metadata = {
     "Web Developer",
     "Portfolio",
   ],
-  authors: [{ name: "Rahmad Amri", url: siteUrl }],
-  creator: "Rahmad Amri",
-  publisher: "Rahmad Amri",
+  authors: [{ name: PROFILE.name, url: siteUrl }],
+  creator: PROFILE.name,
+  publisher: PROFILE.name,
   robots: {
     index: true,
     follow: true,
@@ -65,15 +73,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Rahmad Amri",
+    siteName: PROFILE.name,
     title: siteName,
     description: siteDescription,
     images: [
       {
-        url: `${siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Rahmad Amri — Software Engineer Portfolio",
+        url: `${siteUrl}/assets/amri.png`,
+        width: 3024,
+        height: 4032,
+        alt: PROFILE.name,
       },
     ],
   },
@@ -81,8 +89,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteName,
     description: siteDescription,
-    images: [`${siteUrl}/og-image.png`],
-    creator: "@rahmadamri",
+    images: [`${siteUrl}/assets/amri.png`],
   },
   alternates: {
     canonical: siteUrl,
@@ -93,13 +100,14 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Rahmad Amri",
+  name: PROFILE.name,
   url: siteUrl,
-  jobTitle: "Software Engineer",
+  jobTitle: PROFILE.role,
   description: siteDescription,
-  email: "rahmadamri3@gmail.com",
+  email: PROFILE.email,
+  telephone: PROFILE.phone,
   image: `${siteUrl}/assets/amri.png`,
-  sameAs: ["https://github.com/RahmadAmri"],
+  sameAs: [PROFILE.github, PROFILE.linkedin],
   knowsAbout: [
     "JavaScript",
     "TypeScript",
@@ -121,16 +129,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           disableTransitionOnChange
