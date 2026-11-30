@@ -1,9 +1,14 @@
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { Mark } from "./mark";
-import { PROFILE } from "@/lib/config";
+import { getProfile } from "@/lib/config";
 
-export function AvatarImage() {
+export function AvatarImage({ locale }: { locale: Locale }) {
+  const t = messages[locale];
+  const profile = getProfile(locale);
+
   return (
     <div className="portrait-board">
       <div className="board-orbits" aria-hidden="true">
@@ -20,13 +25,13 @@ export function AvatarImage() {
         <div className="photo-crop">
           <Image
             src="/assets/amri.png"
-            alt="Rahmad Maulidi Amri outdoors"
+            alt={t.portrait}
             fill
             preload
             sizes="(max-width: 600px) 64vw, 330px"
           />
         </div>
-        <figcaption>{PROFILE.alternateName}</figcaption>
+        <figcaption>{profile.alternateName}</figcaption>
       </figure>
       <div className="portrait-seal" aria-hidden="true">
         <svg viewBox="0 0 120 120" className="seal-type">
@@ -38,7 +43,7 @@ export function AvatarImage() {
           </defs>
           <text textLength="268">
             <textPath href="#seal-circle">
-              FULL-STACK DEVELOPER · FULL-STACK DEVELOPER ·{" "}
+              {`${profile.role.toUpperCase()} · ${profile.role.toUpperCase()} · `}
             </textPath>
           </text>
         </svg>
@@ -46,7 +51,7 @@ export function AvatarImage() {
       </div>
       <div className="board-location">
         <MapPin size={14} />
-        {PROFILE.location}
+        {profile.location}
       </div>
     </div>
   );

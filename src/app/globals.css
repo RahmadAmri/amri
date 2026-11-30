@@ -654,7 +654,6 @@ a {
     box-shadow 0.25s,
     border-color 0.25s;
 }
-.project-grid-all .project-card:nth-child(-n + 2),
 .project-card:only-child {
   grid-column: span 3;
 }
@@ -668,141 +667,9 @@ a {
   overflow: hidden;
   isolation: isolate;
   border-radius: 11px 11px 0 0;
-  aspect-ratio: 1.96;
+  aspect-ratio: 1672 / 941;
   display: grid;
   place-items: center;
-}
-.project-grid-all .project-card:nth-child(-n + 2) .project-art,
-.project-card:only-child .project-art {
-  aspect-ratio: 2.55;
-}
-.art-padeltix {
-  background: radial-gradient(at 20% 8%, #527245, transparent 70%), #2e523b;
-  color: #eff8d3;
-}
-.art-padeltix::before,
-.art-hebronstar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(currentColor 0.75px, transparent 0.9px);
-  background-size: 6px 6px;
-  opacity: 0.18;
-}
-.court {
-  position: absolute;
-  width: 110%;
-  height: 150%;
-  right: -43%;
-  top: 5%;
-  border: 3px solid #d6e8adb8;
-  transform: rotate(-30deg) skewX(16deg);
-  background: #a4bf821c;
-}
-.court::before,
-.court::after,
-.court i,
-.court b {
-  content: "";
-  position: absolute;
-  background: #d6e8adb8;
-}
-.court::before,
-.court::after {
-  width: 2px;
-  height: 100%;
-  top: 0;
-}
-.court::before {
-  left: 18%;
-}
-.court::after {
-  right: 18%;
-}
-.court i {
-  height: 2px;
-  top: 50%;
-  left: 18%;
-  right: 18%;
-}
-.court b {
-  height: 100%;
-  width: 3px;
-  left: 50%;
-}
-.sport-word {
-  position: absolute;
-  top: 31%;
-  left: 7%;
-  font-weight: 750;
-  font-style: italic;
-  font-size: clamp(2.7rem, 6.3vw, 6.2rem);
-  line-height: 1;
-  letter-spacing: -0.085em;
-}
-.sport-word span {
-  color: #d1ed6a;
-}
-.paddle-ball {
-  position: absolute;
-  width: 14%;
-  aspect-ratio: 1;
-  right: 13%;
-  top: 25%;
-  border-radius: 50%;
-  background: radial-gradient(at 30% 25%, #edf89c, #c1e656 45%, #80a73d 90%);
-  box-shadow: 8px 13px 10px #1d361d66;
-  overflow: hidden;
-  transform: rotate(-27deg);
-  transition: transform 0.55s;
-}
-.paddle-ball::after,
-.paddle-ball::before {
-  content: "";
-  position: absolute;
-  width: 115%;
-  height: 90%;
-  border: 2px solid #f9ffd7;
-  border-radius: 50%;
-}
-.paddle-ball::after {
-  left: -65%;
-  top: -36%;
-}
-.paddle-ball::before {
-  right: -58%;
-  bottom: -44%;
-}
-.project-card:hover .paddle-ball {
-  transform: translateY(-6px) rotate(-12deg);
-}
-.art-hebronstar {
-  background-color: #ccdbee;
-  background-image:
-    linear-gradient(100deg, #d9e5f1, transparent 80%),
-    repeating-linear-gradient(90deg, transparent 0 39px, #43628723 39px 40px),
-    repeating-linear-gradient(0deg, transparent 0 39px, #43628723 39px 40px);
-  color: #233c59;
-}
-.wire-globe {
-  position: absolute;
-  width: 53%;
-  right: -3%;
-  color: #617c9f;
-  transform: rotate(-21deg);
-  transition: transform 0.6s;
-}
-.project-card:hover .wire-globe {
-  transform: rotate(-16deg);
-}
-.consult-word {
-  position: absolute;
-  left: 7%;
-  font-family: var(--serif);
-  font-size: clamp(2.75rem, 5.7vw, 5.7rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
 }
 .art-faotour {
   background:
@@ -850,8 +717,8 @@ a {
 }
 .art-screen {
   position: relative;
-  width: 80%;
-  height: 86%;
+  width: 100%;
+  height: 100%;
 }
 .art-screen img {
   object-fit: contain;
@@ -874,6 +741,7 @@ a {
 }
 .art-foxquiz .art-screen {
   width: 79%;
+  height: 86%;
   transform: rotate(-4deg);
   filter: drop-shadow(2px 7px 6px #29222d33);
 }
@@ -1342,14 +1210,8 @@ body:has(.project-dialog[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .project-card,
-  .project-grid-all .project-card:nth-child(-n + 2),
   .project-card:only-child {
     grid-column: span 1;
-  }
-  .project-art,
-  .project-grid-all .project-card:nth-child(-n + 2) .project-art,
-  .project-card:only-child .project-art {
-    aspect-ratio: 2;
   }
   .section-head {
     flex-wrap: wrap;
@@ -1459,17 +1321,6 @@ body:has(.project-dialog[open]) {
   }
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .project-art,
-  .project-grid-all .project-card:nth-child(-n + 2) .project-art,
-  .project-card:only-child .project-art {
-    aspect-ratio: 2.25;
-  }
-  .sport-word {
-    font-size: clamp(3.7rem, 13.5vw, 5.8rem);
-  }
-  .consult-word {
-    font-size: clamp(3rem, 11.5vw, 5rem);
   }
   .section-split,
   .background-grid {
@@ -1593,7 +1444,47 @@ body:has(.project-dialog[open]) {
 }
 
 .project-page .project-art {
-  aspect-ratio: 2.6;
   margin-bottom: 1.5rem;
   border-radius: 12px;
+}
+
+.language-switcher {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 2rem;
+  padding: 3px;
+}
+.language-switcher a {
+  padding: 0.35rem 0.5rem;
+  border-radius: inherit;
+  font: 550 0.8125rem/1.4 var(--mono);
+  color: var(--muted);
+}
+.language-switcher a:hover {
+  background: var(--tint);
+}
+.language-switcher [aria-current="page"] {
+  color: var(--button-ink);
+  background: var(--button-bg);
+}
+@media (max-width: 900px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-button {
+    display: flex;
+  }
+}
+@media (max-width: 460px) {
+  .contact-button span {
+    display: none;
+  }
+  .contact-button {
+    width: 36px;
+    padding: 0;
+  }
 }

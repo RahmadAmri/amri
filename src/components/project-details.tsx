@@ -1,7 +1,15 @@
 import { Link2 } from "lucide-react";
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
 import type { Project } from "@/lib/types";
 
-export function ProjectDetails({ project }: { project: Project }) {
+export function ProjectDetails({
+  project,
+  locale,
+}: {
+  project: Project;
+  locale: Locale;
+}) {
   return (
     <>
       {project.credit && <p className="project-credit">{project.credit}</p>}
@@ -11,7 +19,7 @@ export function ProjectDetails({ project }: { project: Project }) {
           <li key={item}>{item}</li>
         ))}
       </ul>
-      <ul className="tag-list" aria-label="Technologies">
+      <ul className="tag-list" aria-label={messages[locale].technologies}>
         {project.tags.map((tag) => (
           <li key={tag}>{tag}</li>
         ))}

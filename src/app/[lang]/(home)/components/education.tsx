@@ -1,14 +1,19 @@
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
 import { FileText } from "lucide-react";
 import Image from "next/image";
-import { EDUCATIONS } from "@/lib/config";
+import { getEducations } from "@/lib/config";
 
-export default function Education() {
+export default function Education({ locale }: { locale: Locale }) {
+  const t = messages[locale];
+
   return (
     <section aria-labelledby="education-title">
       <h2 className="section-title small-title" id="education-title">
-        Education<em>.</em>
+        {t.education}
+        <em>.</em>
       </h2>
-      {EDUCATIONS.map((school) => (
+      {getEducations(locale).map((school) => (
         <div key={school.school} className="school-row">
           <div className="school-logo">
             <Image
@@ -41,7 +46,7 @@ export default function Education() {
                 rel="noreferrer"
               >
                 <FileText size={14} />
-                View transcript
+                {t.transcript}
               </a>
             )}
           </div>

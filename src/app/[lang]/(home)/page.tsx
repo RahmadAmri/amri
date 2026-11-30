@@ -1,6 +1,8 @@
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
-import { PROFILE } from "@/lib/config";
-import { pageMetadata, PROFILE_DESCRIPTION, PROFILE_TITLE } from "@/lib/site";
+import { messages } from "@/lib/messages";
+import { routeLocale } from "@/lib/route-locale";
+import { PROFILE, getProjects } from "@/lib/config";
+import { pageMetadata } from "@/lib/site";
 import { ProfileSchema } from "./components/profile-schema";
 import { AnimateIn } from "@/components/animate-in";
 import About from "./components/about";
@@ -12,31 +14,39 @@ import { Mark } from "./components/mark";
 import Projects from "./components/projects";
 import Skills from "./components/skills";
 
-export const metadata = pageMetadata("/", PROFILE_TITLE, PROFILE_DESCRIPTION);
+type HomeProps = { params: Promise<{ lang: string }> };
 
-export default function HomePage() {
+export async function generateMetadata({ params }: HomeProps) {
+  const locale = routeLocale((await params).lang);
+  const t = messages[locale];
+  return pageMetadata(locale, "/", t.profileTitle, t.profileDescription);
+}
+
+export default async function HomePage({ params }: HomeProps) {
+  const locale = routeLocale((await params).lang);
+  const t = messages[locale];
   return (
     <div id="top">
-      <ProfileSchema />
+      <ProfileSchema locale={locale} />
       <a className="skip-link" href="#content">
-        Skip to content
+        {t.skip}
       </a>
-      <Header />
+      <Header locale={locale} />
       <main id="content">
-        <About />
+        <About locale={locale} />
         <AnimateIn>
-          <Projects />
+          <Projects locale={locale} projects={getProjects(locale)} />
         </AnimateIn>
         <AnimateIn>
-          <Experience />
+          <Experience locale={locale} />
         </AnimateIn>
         <AnimateIn>
-          <Skills />
+          <Skills locale={locale} />
         </AnimateIn>
         <div className="background-band" id="background">
           <AnimateIn className="shell section-block background-grid">
-            <Education />
-            <Certifications />
+            <Education locale={locale} />
+            <Certifications locale={locale} />
           </AnimateIn>
         </div>
       </main>
@@ -46,7 +56,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">{PROFILE.location}</p>
               <h2>
-                Get in <em>touch.</em>
+                {t.contactHeading[0]} <em>{t.contactHeading[1]}</em>
               </h2>
             </div>
             <div className="footer-contact">
@@ -74,7 +84,7 @@ export default function HomePage() {
             <p>
               <Mark />© {new Date().getFullYear()} {PROFILE.name}
             </p>
-            <a href="#top">Back to top</a>
+            <a href="#top">{t.backTop}</a>
           </div>
         </div>
       </footer>

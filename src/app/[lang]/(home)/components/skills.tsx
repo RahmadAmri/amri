@@ -1,6 +1,10 @@
-import { SKILLS } from "@/lib/config";
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
+import { getSkills } from "@/lib/config";
 
-export default function Skills() {
+export default function Skills({ locale }: { locale: Locale }) {
+  const t = messages[locale];
+
   return (
     <section
       className="shell section-block"
@@ -9,11 +13,11 @@ export default function Skills() {
     >
       <div className="section-head">
         <h2 className="section-title" id="skills-title">
-          Skills <em>& tools.</em>
+          {t.skillsHeading[0]} <em>{t.skillsHeading[1]}</em>
         </h2>
       </div>
       <div className="skill-grid">
-        {SKILLS.map(({ label, skill }) => (
+        {getSkills(locale).map(({ label, skill }) => (
           <div key={label} className="skill-group">
             <h3>{label}</h3>
             <p>{skill.join(" · ")}</p>

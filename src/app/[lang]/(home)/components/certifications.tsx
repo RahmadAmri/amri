@@ -1,13 +1,18 @@
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
 import { BadgeCheck, Link2 } from "lucide-react";
-import { CERTIFICATIONS } from "@/lib/config";
+import { getCertifications } from "@/lib/config";
 
-export default function Certifications() {
+export default function Certifications({ locale }: { locale: Locale }) {
+  const t = messages[locale];
+
   return (
     <section aria-labelledby="cert-title">
       <h2 className="section-title small-title" id="cert-title">
-        Certifications<em>.</em>
+        {t.certifications}
+        <em>.</em>
       </h2>
-      {CERTIFICATIONS.map((cert) => (
+      {getCertifications(locale).map((cert) => (
         <a
           key={cert.title}
           className="certificate"

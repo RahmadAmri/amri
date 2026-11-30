@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
 import {
   Atom,
   Database,
@@ -7,17 +9,20 @@ import {
   Layers3,
   Linkedin,
 } from "lucide-react";
-import { PROFILE } from "@/lib/config";
+import { getProfile } from "@/lib/config";
 import { AvatarImage } from "./avatar-image";
 
-export default function About() {
+export default function About({ locale }: { locale: Locale }) {
+  const t = messages[locale];
+  const profile = getProfile(locale);
+
   return (
     <>
       <section className="shell hero" aria-labelledby="hero-name">
         <div className="hero-copy">
           <p className="eyebrow role-label">
             <span aria-hidden="true" />
-            {PROFILE.role}
+            {profile.role}
           </p>
           <h1 id="hero-name">
             Rahmad{" "}
@@ -25,11 +30,11 @@ export default function About() {
               Maulidi Amri<span>.</span>
             </em>
           </h1>
-          <p className="intro">{PROFILE.summary}</p>
+          <p className="intro">{profile.summary}</p>
           <div className="hero-buttons">
             <a href="#projects" className="button primary">
               <Layers3 size={17} />
-              Explore projects
+              {t.explore}
             </a>
             <a
               href="/cv.pdf"
@@ -37,27 +42,27 @@ export default function About() {
               className="button secondary"
             >
               <Download size={17} />
-              Download CV
+              {t.download}
             </a>
           </div>
           <div className="social-links">
-            <a href={PROFILE.github} target="_blank" rel="noreferrer">
+            <a href={profile.github} target="_blank" rel="noreferrer">
               <Github size={16} />
               GitHub
             </a>
             <span aria-hidden="true" />
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
               <Linkedin size={16} />
               LinkedIn
             </a>
           </div>
         </div>
-        <AvatarImage />
+        <AvatarImage locale={locale} />
       </section>
       <div className="stack-border">
         <div className="shell stack-rail">
-          <p className="eyebrow">Core stack</p>
-          <ul aria-label="Core technologies">
+          <p className="eyebrow">{t.stack}</p>
+          <ul aria-label={t.technologies}>
             <li>
               <b className="js-glyph" aria-hidden="true">
                 JS

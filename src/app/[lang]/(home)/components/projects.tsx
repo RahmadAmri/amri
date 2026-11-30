@@ -2,24 +2,32 @@
 
 import { useId, useRef, useState } from "react";
 import { Plus, X } from "lucide-react";
-import { PROJECTS } from "@/lib/config";
+import { messages } from "@/lib/messages";
+import { localePath, type Locale } from "@/lib/locale";
 import type { Project } from "@/lib/types";
 import { ProjectDetails } from "@/components/project-details";
 import { ProjectArt } from "./project-art";
 
 const categories = ["All", "Full-stack", "Frontend", "Mobile"] as const;
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({
+  project,
+  locale,
+}: {
+  project: Project;
+  locale: Locale;
+}) {
+  const t = messages[locale];
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const href = `/projects/${project.id}`;
+  const href = localePath(locale, `/projects/${project.id}`);
 
   return (
     <article className="project-card">
-      <ProjectArt project={project} />
+      <ProjectArt project={project} locale={locale} />
       <div className="project-copy">
         <p className="project-meta">
-          <span>{project.category}</span>
+          <span>{t.categories[project.category]}</span>
           <i />
           {project.period}
         </p>
@@ -40,7 +48,7 @@ function ProjectCard({ project }: { project: Project }) {
               dialog.current.showModal();
             }}
             aria-haspopup="dialog"
-            aria-label={`View ${project.title} details`}
+            aria-label={t.viewDetails(project.title)}
           >
             {project.title}
             <span className="project-plus">
@@ -61,20 +69,20 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="dialog-content">
           <div className="dialog-heading">
             <p className="eyebrow">
-              {project.category} · {project.period}
+              {t.categories[project.category]} · {project.period}
             </p>
             <button
               className="icon-button"
-              aria-label="Close project details"
+              aria-label={t.closeDetails}
               onClick={() => dialog.current?.close()}
             >
               <X size={20} />
             </button>
           </div>
           <h2 id={titleId}>{project.title}</h2>
-          <ProjectDetails project={project} />
+          <ProjectDetails project={project} locale={locale} />
           <a className="inline-link project-permalink" href={href}>
-            Open project page
+            {t.openProject}
           </a>
         </div>
       </dialog>
@@ -82,12 +90,19 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-export default function Projects() {
+export default function Projects({
+  locale,
+  projects,
+}: {
+  locale: Locale;
+  projects: Project[];
+}) {
+  const t = messages[locale];
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
-  const projects =
+  const visibleProjects =
     category === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === category);
+      ? projects
+      : projects.filter((p) => p.category === category);
 
   return (
     <section
@@ -97,32 +112,26 @@ export default function Projects() {
     >
       <div className="section-head projects-head">
         <h2 id="project-title" className="section-title">
-          Selected <em>projects.</em>
+          {t.projectsHeading[0]} <em>{t.projectsHeading[1]}</em>
         </h2>
-        <div
-          className="project-filters"
-          role="group"
-          aria-label="Filter projects by discipline"
-        >
+        <div className="project-filters" role="group" aria-label={t.filters}>
           {categories.map((option) => (
             <button
-              key={option}
+              key={t.categories[option]}
               aria-pressed={category === option}
               onClick={() => setCategory(option)}
             >
-              {option}
+              {t.categories[option]}
             </button>
           ))}
         </div>
       </div>
       <p className="sr-only" aria-live="polite">
-        {projects.length} projects shown
+        {t.count(visibleProjects.length)}
       </p>
-      <div
-        className={`project-grid ${category === "All" ? "project-grid-all" : ""}`}
-      >
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+      <div className="project-grid">
+        {visibleProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} locale={locale} />
         ))}
       </div>
     </section>

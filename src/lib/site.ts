@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { PROFILE } from "./config";
+import { localePath, type Locale } from "./locale";
 
 export const SITE_URL = new URL(
   "/",
   process.env.SITE_URL || "https://amri-nine.vercel.app",
 );
 export const PERSON_ID = new URL("#person", SITE_URL).href;
-export const PROFILE_TITLE = `${PROFILE.name} | Full-Stack Developer in Jakarta`;
-export const PROFILE_DESCRIPTION = `Explore ${PROFILE.name}’s developer portfolio. Based in Jakarta, he builds web applications with React, Next.js, Node.js, and PostgreSQL.`;
+export function languageAlternates(path: string) {
+  const en = new URL(localePath("en", path), SITE_URL).href;
+  const id = new URL(localePath("id", path), SITE_URL).href;
+  return { en, id, "x-default": en };
+}
 
 const shareImage = {
   url: new URL("/assets/rahmad-maulidi-amri.jpg", SITE_URL).href,
@@ -17,18 +21,21 @@ const shareImage = {
 };
 
 export function pageMetadata(
+  locale: Locale,
   path: string,
   title: string,
   description: string,
 ): Metadata {
-  const url = new URL(path, SITE_URL).href;
+  const languages = languageAlternates(path);
+  const url = languages[locale];
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: locale === "id" ? "id_ID" : "en_US",
+      alternateLocale: locale === "id" ? "en_US" : "id_ID",
       siteName: PROFILE.name,
       url,
       title,

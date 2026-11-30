@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
+import { locales } from "@/lib/locale";
+import { routeLocale } from "@/lib/route-locale";
 import { PROFILE } from "@/lib/config";
 import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "next-themes";
@@ -52,14 +54,23 @@ export const metadata: Metadata = {
   category: "technology",
 };
 
-export default function RootLayout({
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
+  params: Promise<{ lang: string }>;
   children: React.ReactNode;
 }>) {
+  const locale = routeLocale((await params).lang);
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
       suppressHydrationWarning
     >

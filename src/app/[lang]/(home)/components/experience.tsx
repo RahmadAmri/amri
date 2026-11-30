@@ -1,8 +1,12 @@
+import type { Locale } from "@/lib/locale";
+import { messages } from "@/lib/messages";
 import Image from "next/image";
 import { Link2, Plus } from "lucide-react";
-import { EXPERIENCES } from "@/lib/config";
+import { getExperiences } from "@/lib/config";
 
-export default function Experience() {
+export default function Experience({ locale }: { locale: Locale }) {
+  const t = messages[locale];
+
   return (
     <section
       className="experience-band"
@@ -12,16 +16,12 @@ export default function Experience() {
       <div className="shell section-block section-split">
         <div className="section-aside">
           <h2 className="section-title" id="experience-title">
-            Work <em>experience.</em>
+            {t.experienceHeading[0]} <em>{t.experienceHeading[1]}</em>
           </h2>
-          <p>
-            My work spans offline-first point-of-sale systems, member
-            registration, and tournament platforms, with REST APIs and payment
-            gateway integrations.
-          </p>
+          <p>{t.experienceIntro}</p>
         </div>
         <div>
-          {EXPERIENCES.map((job, index) => (
+          {getExperiences(locale).map((job, index) => (
             <details className="job" key={job.company} open={index === 0}>
               <summary>
                 <span className="job-meta">
@@ -41,7 +41,7 @@ export default function Experience() {
                   href={job.link}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`${job.company} website`}
+                  aria-label={t.website(job.company)}
                 >
                   <Image
                     src={`/assets/${job.logo}`}
