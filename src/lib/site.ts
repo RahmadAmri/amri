@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { PROFILE } from "./config";
 import { localePath, type Locale } from "./locale";
 
-export const SITE_URL = new URL(
-  "/",
-  process.env.SITE_URL || "https://amri-nine.vercel.app",
-);
+export const SITE_URL = new URL("https://rahmadamri.site");
 export const PERSON_ID = new URL("#person", SITE_URL).href;
 export function languageAlternates(path: string) {
   const en = new URL(localePath("en", path), SITE_URL).href;

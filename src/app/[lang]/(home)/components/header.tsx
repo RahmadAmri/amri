@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Mail, Menu } from "lucide-react";
+import { useRef } from "react";
 import { localePath, locales, type Locale } from "@/lib/locale";
 import { messages } from "@/lib/messages";
 import ThemeSwitcher from "./theme-switcher";
@@ -20,8 +21,10 @@ export default function Header({
 }) {
   const t = messages[locale];
   const home = localePath(locale);
+  const sectionSelected = useRef(false);
   const links = sections.map((section) => ({
     href: `${home}#${section}`,
+    hash: `#${section}`,
     label: t.nav[section],
   }));
   return (
@@ -71,6 +74,13 @@ export default function Header({
             <span>{t.contact}</span>
           </Link>
           <DropdownMenu
+            modal={false}
+            onCloseAutoFocus={(event) => {
+              if (sectionSelected.current) {
+                event.preventDefault();
+                sectionSelected.current = false;
+              }
+            }}
             trigger={
               <button
                 type="button"
@@ -81,9 +91,15 @@ export default function Header({
               </button>
             }
           >
-            {links.map(({ href, label }) => (
-              <DropdownMenuItem key={href} asChild>
-                <Link href={href}>{label}</Link>
+            {links.map(({ href, hash, label }) => (
+              <DropdownMenuItem
+                key={href}
+                asChild
+                onSelect={() => {
+                  sectionSelected.current = true;
+                }}
+              >
+                <a href={path === "/" ? hash : href}>{label}</a>
               </DropdownMenuItem>
             ))}
           </DropdownMenu>

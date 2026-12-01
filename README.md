@@ -56,10 +56,10 @@ I’m a certified Full-Stack JavaScript Developer with a strong foundation in we
 Here are a few highlights:
 
 - 🔹 [**FoxQuiz**](https://gp-dio.web.app/) – A sophisticated real-time multiplayer quiz application featuring AI-powered question generation, live gameplay mechanics, and comprehensive user management systems built with modern full-stack technologies.
-- 🔹 [**iCircle App**](https://i-circle.vercel.app/) – A modern e-commerce platform specializing in Apple products with comprehensive product catalog, user authentication, and wishlist functionality.  
+- 🔹 [**iCircle App**](https://i-circle.vercel.app/) – A modern e-commerce platform specializing in Apple products with comprehensive product catalog, user authentication, and wishlist functionality.
 - 🔹 [**Reddit**]() – A social media platform built with React Native featuring user authentication, post creation, and real-time interactions with comprehensive user management functionality.
 
-📌 *More projects available in my repositories section.*
+📌 _More projects available in my repositories section._
 
 ---
 
@@ -75,7 +75,7 @@ Here are a few highlights:
 [![LinkedIn](https://img.shields.io/badge/-Rahmad%20Amri-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/rahmad-amri)](https://www.linkedin.com/in/rahmad-amri)  
 📧 Email: rahmadamri3@gmail.com
 
-🌐 [Rahmad Maulidi Amri’s developer portfolio](https://amri-nine.vercel.app/)
+🌐 [Rahmad Maulidi Amri’s developer portfolio](https://rahmadamri.site)
 
 ---
 
